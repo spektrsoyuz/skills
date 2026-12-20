@@ -18,11 +18,15 @@ public final class SkillsPlugin extends JavaPlugin {
 
     @Getter
     private final ConfigController configController = new ConfigController(this);
+    @Getter
+    private final SkillController skillController = new SkillController(this);
 
     // Called when this plugin is enabled
     @Override
     public void onEnable() {
         this.configController.init();
+
+        this.skillController.init();
 
         this.registerCommands();
         this.registerListeners();
