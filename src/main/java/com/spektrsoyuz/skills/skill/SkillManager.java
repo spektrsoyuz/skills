@@ -4,6 +4,8 @@
 package com.spektrsoyuz.skills.skill;
 
 import com.spektrsoyuz.skills.SkillsPlugin;
+import com.spektrsoyuz.skills.skill.strategy.DefaultSkillStrategy;
+import com.spektrsoyuz.skills.skill.strategy.MiningSkillStrategy;
 import lombok.RequiredArgsConstructor;
 
 import java.util.HashMap;
