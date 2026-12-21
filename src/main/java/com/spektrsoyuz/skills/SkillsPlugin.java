@@ -3,7 +3,8 @@
  */
 package com.spektrsoyuz.skills;
 
-import com.spektrsoyuz.skills.controller.*;
+import com.spektrsoyuz.skills.config.ConfigManager;
+import com.spektrsoyuz.skills.skill.SkillManager;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import lombok.Getter;
@@ -17,16 +18,16 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class SkillsPlugin extends JavaPlugin {
 
     @Getter
-    private final ConfigController configController = new ConfigController(this);
+    private final ConfigManager configManager = new ConfigManager(this);
     @Getter
-    private final SkillController skillController = new SkillController(this);
+    private final SkillManager skillManager = new SkillManager(this);
 
     // Called when this plugin is enabled
     @Override
     public void onEnable() {
-        this.configController.init();
+        this.configManager.init();
 
-        this.skillController.init();
+        this.skillManager.init();
 
         this.registerCommands();
         this.registerListeners();

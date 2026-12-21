@@ -1,7 +1,7 @@
 /**
  * Copyright (c) 2026 SpektrSoyuz. All rights reserved.
  */
-package com.spektrsoyuz.skills.utils;
+package com.spektrsoyuz.skills.util;
 
 import com.mojang.brigadier.context.CommandContext;
 import com.spektrsoyuz.skills.SkillsPlugin;
@@ -34,7 +34,7 @@ public final class CommandUtils {
         // Verify the sender is a player
         if (!(sender instanceof Player player)) {
             // Send error message
-            sender.sendMessage(plugin.getConfigController().getMessages().getComponent(
+            sender.sendMessage(plugin.getConfigManager().getMessages().getComponent(
                     "error.command.sender-not-player",
                     FormatUtils.UNRESTRICTED
             ));
@@ -57,7 +57,7 @@ public final class CommandUtils {
         // Check if player is online
         if (targetPlayer == null) {
             // Send error message
-            sender.sendMessage(plugin.getConfigController().getMessages().getComponent(
+            sender.sendMessage(plugin.getConfigManager().getMessages().getComponent(
                     locale,
                     "error.command.player-not-found",
                     FormatUtils.UNRESTRICTED

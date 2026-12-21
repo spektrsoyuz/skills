@@ -1,7 +1,7 @@
 /**
  * Copyright (c) 2026 SpektrSoyuz. All rights reserved.
  */
-package com.spektrsoyuz.skills.model.config;
+package com.spektrsoyuz.skills.config;
 
 import com.spektrsoyuz.configadapter.config.Config;
 import lombok.Getter;

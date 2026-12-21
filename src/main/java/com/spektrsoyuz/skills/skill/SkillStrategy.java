@@ -1,10 +1,10 @@
 /**
  * Copyright (c) 2026 SpektrSoyuz. All rights reserved.
  */
-package com.spektrsoyuz.skills.model.skill;
+package com.spektrsoyuz.skills.skill;
 
 import com.spektrsoyuz.skills.SkillsPlugin;
-import com.spektrsoyuz.skills.utils.FormatUtils;
+import com.spektrsoyuz.skills.util.FormatUtils;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
@@ -32,7 +32,7 @@ public abstract class SkillStrategy {
 
     // Returns the name of the skill
     public Component getName(final Locale locale) {
-        return this.plugin.getConfigController().getMessages().getComponent(
+        return this.plugin.getConfigManager().getMessages().getComponent(
                 locale,
                 "skill." + this.skill.key() + ".name",
                 FormatUtils.UNRESTRICTED
@@ -41,7 +41,7 @@ public abstract class SkillStrategy {
 
     // Returns the description of the skill
     public Component getDescription(final Locale locale) {
-        return Component.join(JoinConfiguration.newlines(), this.plugin.getConfigController().getMessages().getComponents(
+        return Component.join(JoinConfiguration.newlines(), this.plugin.getConfigManager().getMessages().getComponents(
                 locale,
                 "skill." + this.skill.key() + ".description",
                 FormatUtils.UNRESTRICTED

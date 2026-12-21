@@ -1,13 +1,9 @@
 /**
  * Copyright (c) 2026 SpektrSoyuz. All rights reserved.
  */
-package com.spektrsoyuz.skills.controller;
+package com.spektrsoyuz.skills.skill;
 
 import com.spektrsoyuz.skills.SkillsPlugin;
-import com.spektrsoyuz.skills.model.skill.Skill;
-import com.spektrsoyuz.skills.model.skill.SkillStrategy;
-import com.spektrsoyuz.skills.model.skill.strategy.DefaultSkillStrategy;
-import com.spektrsoyuz.skills.model.skill.strategy.MiningSkillStrategy;
 import lombok.RequiredArgsConstructor;
 
 import java.util.HashMap;
@@ -15,19 +11,19 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Controller class for skills.
+ * Manager class for skills.
  *
  * @since 1.0.0
  */
 @RequiredArgsConstructor
-public final class SkillController {
+public final class SkillManager {
 
     private final SkillsPlugin plugin;
     private final Map<Skill, SkillStrategy> strategyMap = new HashMap<>();
 
     private SkillStrategy defaultStrategy;
 
-    // Initializes the controller
+    // Initializes the manager
     public void init() {
         // Register strategies
         this.strategyMap.put(Skill.MINING, new MiningSkillStrategy(this.plugin));

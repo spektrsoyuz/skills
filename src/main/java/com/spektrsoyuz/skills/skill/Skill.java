@@ -1,7 +1,7 @@
 /**
  * Copyright (c) 2026 SpektrSoyuz. All rights reserved.
  */
-package com.spektrsoyuz.skills.model.skill;
+package com.spektrsoyuz.skills.skill;
 
 /**
  * Model enum that represents a skill.
