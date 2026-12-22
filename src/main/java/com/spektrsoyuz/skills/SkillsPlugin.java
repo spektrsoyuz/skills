@@ -22,7 +22,6 @@ import java.util.concurrent.TimeUnit;
  *
  * @since 1.0.0
  */
-
 public final class SkillsPlugin extends JavaPlugin {
 
     // Manager classes
@@ -94,16 +93,16 @@ public final class SkillsPlugin extends JavaPlugin {
         this.clearDrainTask = asyncScheduler.runAtFixedRate(
                 this,
                 _ -> this.placedBlockManager.flushPendingClears(Constants.TRACKER_DRAIN_BATCH_SIZE),
-                Constants.TRACKER_DRAIN_INTERVAL_MS,
-                Constants.TRACKER_DRAIN_INTERVAL_MS,
+                500,
+                500,
                 TimeUnit.MILLISECONDS
         );
     }
 
     // Register keys
     private void registerKeys() {
-        this.trackerKeyPrefix = new NamespacedKey(this, Constants.TRACKER_KEY_PREFIX);
-        this.fallingBlockKey = new NamespacedKey(this, Constants.FALLING_BLOCK_KEY);
+        this.trackerKeyPrefix = new NamespacedKey(this, "placed_s_");
+        this.fallingBlockKey = new NamespacedKey(this, "falling_player_placed");
     }
 
 }

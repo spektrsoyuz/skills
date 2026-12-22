@@ -11,7 +11,7 @@ import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
 /**
- * Config class for the primary config.
+ * Config class for the 'primary' config.
  *
  * @since 1.0.0
  */

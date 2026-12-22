@@ -6,6 +6,7 @@ package com.spektrsoyuz.skills.config;
 import com.spektrsoyuz.skills.SkillsPlugin;
 import com.spektrsoyuz.skills.Constants;
 import com.spektrsoyuz.configadapter.locale.Messages;
+import com.spektrsoyuz.configadapter.config.ConfigFactory;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
@@ -24,13 +25,20 @@ public final class ConfigManager {
 
     @Getter
     private PrimaryConfig primaryConfig;
+    @Getter
+    private SkillsConfig skillsConfig;
 
     @Getter
     private Messages messages;
 
     // Initializes the manager
     public void init() {
-        this.primaryConfig = com.spektrsoyuz.configadapter.config.ConfigManager.create(this.plugin, Constants.CONFIG_PRIMARY, PrimaryConfig.class, config -> {
+        this.primaryConfig = ConfigFactory.create(this.plugin, Constants.CONFIG_PRIMARY, PrimaryConfig.class, config -> {
+            config.saveDefaults();
+            config.load();
+        });
+
+        this.skillsConfig = ConfigFactory.create(this.plugin, Constants.CONFIG_SKILLS, SkillsConfig.class, config -> {
             config.saveDefaults();
             config.load();
         });

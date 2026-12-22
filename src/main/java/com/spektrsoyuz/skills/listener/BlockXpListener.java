@@ -90,10 +90,8 @@ public final class BlockXpListener implements Listener {
         final int xp = this.skillXpFor(block.getType());
 
         if (xp > 0) {
-            // Route player-facing skill XP updates through the player's Folia entity scheduler
             event.getPlayer().getScheduler().run(this.plugin, _ -> {
-                // TODO Delegate to SkillController / SkillManager here.
-                event.getPlayer().sendMessage("you earned " + xp);
+                // TODO Delegate to SkillManager
             }, null);
         }
     }
@@ -214,13 +212,8 @@ public final class BlockXpListener implements Listener {
 
     // Returns base skill XP for a material, or 0 if untracked
     private int skillXpFor(final Material type) {
-        return switch (type) {
-            case STONE, DEEPSLATE -> 1;
-            case COAL_ORE, DEEPSLATE_COAL_ORE -> 5;
-            case IRON_ORE, DEEPSLATE_IRON_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE -> 10;
-            case GOLD_ORE, DEEPSLATE_GOLD_ORE, REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE -> 15;
-            case DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE -> 30;
-            default -> 0;
-        };
+        // TODO skill xp for type
+        return 0;
     }
+
 }

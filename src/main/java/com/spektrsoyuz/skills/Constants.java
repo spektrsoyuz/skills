@@ -16,13 +16,11 @@ public final class Constants {
 
     // Config paths
     public static final String CONFIG_PRIMARY = "config.conf";
+    public static final String CONFIG_SKILLS = "skills.conf";
 
     // Tracker
-    public static final String TRACKER_KEY_PREFIX = "placed_s_";
     public static final int TRACKER_SECTION_BYTES = 512;
-    public static final String FALLING_BLOCK_KEY = "falling_player_placed";
     public static final int TRACKER_DRAIN_BATCH_SIZE = 4096;
-    public static final long TRACKER_DRAIN_INTERVAL_MS = 500L;
 
     // Constructor
     private Constants() {
